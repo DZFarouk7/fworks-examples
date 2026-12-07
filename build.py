@@ -19,6 +19,30 @@ TAGLINE = html.escape(DATA["tagline"])
 PRODUCTS = DATA["products"]
 
 
+
+# Pattern keys the portfolio already has (data/projects.ts). If you add a new
+# key here it must also exist there, otherwise the card falls back to novaShop.
+CAT_PATTERN = {
+    "Outerwear": "novaShop",
+    "Knitwear": "speedRun",
+    "Accessories": "autoPipe",
+    "Footwear": "audit",
+}
+
+def pages_json():
+    items = [{"file": "index.html", "label": STORE + " - home", "pattern": "portfolioGrid"}]
+    items.append({"file": "shop.html", "label": STORE + " - shop", "pattern": "autoPipe"})
+    for pr in PRODUCTS:
+        items.append({
+            "file": "product/" + pr["slug"] + ".html",
+            "label": pr["name"],
+            "pattern": CAT_PATTERN.get(pr["category"], "redline"),
+        })
+    items.append({"file": "cart.html", "label": STORE + " - cart", "pattern": "redline"})
+    items.append({"file": "checkout.html", "label": STORE + " - checkout", "pattern": "audit"})
+    items.append({"file": "about.html", "label": STORE + " - about", "pattern": "novaShop"})
+    return items
+
 def esc(s):
     return html.escape(str(s))
 
@@ -183,6 +207,10 @@ and the same layout runs as a live shop.
 </ul>
 <p class="price"><a href="index.html">home</a> · <a href="shop.html">shop</a> · <a href="cart.html">cart</a> · <a href="checkout.html">checkout</a></p>
 """))
+
+# the card list the portfolio reads at request time
+import json as _json
+write("pages.json", _json.dumps(pages_json(), indent=2) + "\n")
 
 # assets
 for f in ["style.css", "app.js"]:

@@ -1,0 +1,67 @@
+[
+  {
+    "file": "index.html",
+    "label": "NORTHLINE - home",
+    "pattern": "portfolioGrid"
+  },
+  {
+    "file": "shop.html",
+    "label": "NORTHLINE - shop",
+    "pattern": "autoPipe"
+  },
+  {
+    "file": "product/field-jacket.html",
+    "label": "Field Jacket",
+    "pattern": "novaShop"
+  },
+  {
+    "file": "product/daily-tee.html",
+    "label": "Daily Tee",
+    "pattern": "speedRun"
+  },
+  {
+    "file": "product/carry-tote.html",
+    "label": "Carry Tote",
+    "pattern": "autoPipe"
+  },
+  {
+    "file": "product/trail-boot.html",
+    "label": "Trail Boot",
+    "pattern": "audit"
+  },
+  {
+    "file": "product/merino-crew.html",
+    "label": "Merino Crew",
+    "pattern": "speedRun"
+  },
+  {
+    "file": "product/desk-cap.html",
+    "label": "Desk Cap",
+    "pattern": "autoPipe"
+  },
+  {
+    "file": "product/shell-pant.html",
+    "label": "Shell Pant",
+    "pattern": "novaShop"
+  },
+  {
+    "file": "product/weekender.html",
+    "label": "Weekender Bag",
+    "pattern": "autoPipe"
+  },
+  {
+    "file": "cart.html",
+    "label": "NORTHLINE - cart",
+    "pattern": "redline"
+  },
+  {
+    "file": "checkout.html",
+    "label": "NORTHLINE - checkout",
+    "pattern": "audit"
+  },
+  {
+    "file": "about.html",
+    "label": "NORTHLINE - about",
+    "pattern": "novaShop"
+  }
+]
