@@ -1,0 +1,3 @@
+User-Agent: *
+Allow: /
+Sitemap: https://dzfarouk7.github.io/fworks-examples/sitemap.xml

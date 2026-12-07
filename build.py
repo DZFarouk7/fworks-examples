@@ -18,6 +18,10 @@ STORE = html.escape(DATA["store"])
 TAGLINE = html.escape(DATA["tagline"])
 PRODUCTS = DATA["products"]
 
+# Canonical base for the published site (change if the repo is renamed or a
+# custom domain is used - build.py writes it into every page and the sitemap).
+BASE = "https://dzfarouk7.github.io/fworks-examples/"
+
 
 
 # Pattern keys the portfolio already has (data/projects.ts). If you add a new
@@ -51,13 +55,24 @@ def money(n):
     return "$%.2f" % float(n)
 
 
-def page(title, body):
+def page(title, body, path="index.html", desc=None):
+    desc = desc or (DATA["tagline"] + " - static example storefront, plain HTML, no backend.")
+    url = BASE + path
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(url)}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{STORE}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(url)}">
+<meta name="twitter:card" content="summary">
 <style>
 {CSS}
 </style>
@@ -87,7 +102,7 @@ def page(title, body):
 def card(p, show_stock=False):
     stock = f' <span class="muted">{esc(p["stock"])} in stock</span>' if show_stock else ""
     return f"""<a class="card" href="product/{esc(p['slug'])}.html">
-  <div class="swatch" style="background:{esc(p['swatch'])}"></div>
+  <div class="swatch" style="background:{esc(p['swatch'])}" role="img" aria-label="{esc(p['name'])}"></div>
   <div class="pad">
     <p class="muted">{esc(p['category'])}</p>
     <h2 style="margin:4px 0 6px">{esc(p['name'])}</h2>
@@ -119,7 +134,7 @@ write("index.html", page(f"{STORE} — static example store", f"""
 <div class="grid">{''.join(card(p) for p in PRODUCTS[:3])}</div>
 <p style="margin-top:22px" class="price"><a href="shop.html">shop all {len(PRODUCTS)} items</a>
 <span class="muted"> - every page is generated from data/products.json</span></p>
-"""))
+""", "index.html"))
 
 # shop
 sections = "".join(
@@ -131,7 +146,7 @@ write("shop.html", page(f"Shop — {STORE}", f"""
 <h1>{STORE} — all items</h1>
 <p class="muted">{len(PRODUCTS)} products · static catalogue, no API</p>
 {sections}
-"""))
+""", "shop.html", f"All {len(PRODUCTS)} {STORE} products in one page - {TAGLINE}. Catalogue generated from data/products.json, no API."))
 
 # product pages
 for p in PRODUCTS:
@@ -144,7 +159,7 @@ for p in PRODUCTS:
     write(f"product/{p['slug']}.html", page(f"{p['name']} — {STORE}", f"""
 <p class="crumbs"><a href="shop.html">shop</a> / {esc(p['category'])}</p>
 <div class="two" style="margin-top:16px">
-  <div class="swatch" style="height:240px;background:{esc(p['swatch'])}"></div>
+  <div class="swatch" style="height:240px;background:{esc(p['swatch'])}" role="img" aria-label="{esc(p['name'])}"></div>
   <div>
     <h1>{esc(p['name'])}</h1>
     <p class="price accent">{money(p['price'])}</p>
@@ -154,7 +169,7 @@ for p in PRODUCTS:
   </div>
 </div>
 {'<h2>Same category</h2><div class="grid">' + related + '</div>' if related else ''}
-"""))
+""", f"product/{p['slug']}.html", f"{p['name']} - {p['blurb']} {money(p['price'])}, {p['category']} at {DATA['store']}."))
 
 # cart
 write("cart.html", page(f"Cart — {STORE}", """
@@ -162,7 +177,7 @@ write("cart.html", page(f"Cart — {STORE}", """
 <p class="muted">client-side only - stored in your browser, nothing sent to a server</p>
 <div id="cart-lines" style="margin-top:18px"></div>
 <p style="margin-top:18px" class="price"><a href="checkout.html">go to checkout</a></p>
-"""))
+""", "cart.html", "Cart for the static example store - kept in your browser only, no server, no payment."))
 
 # checkout
 write("checkout.html", page(f"Checkout — {STORE}", """
@@ -186,7 +201,7 @@ write("checkout.html", page(f"Checkout — {STORE}", """
     <p class="muted"><a href="cart.html">back to cart</a></p>
   </div>
 </div>
-"""))
+""", "checkout.html", "Demo checkout page - static form, no payment processing, nothing submitted."))
 
 # about
 write("about.html", page(f"About — {STORE}", f"""
@@ -206,11 +221,19 @@ and the same layout runs as a live shop.
   <li>* works on GitHub Pages as a repo, embedded as a frame on fworks.dev</li>
 </ul>
 <p class="price"><a href="index.html">home</a> · <a href="shop.html">shop</a> · <a href="cart.html">cart</a> · <a href="checkout.html">checkout</a></p>
-"""))
+""", "about.html", "What this static example build contains: pages generated from one JSON data file, no backend."))
 
 # the card list the portfolio reads at request time
-import json as _json
-write("pages.json", _json.dumps(pages_json(), indent=2) + "\n")
+write("pages.json", json.dumps(pages_json(), indent=2) + "\n")
+
+# robots + sitemap
+write("robots.txt", "User-Agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n")
+sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for item in pages_json():
+    sm.append("<url><loc>" + BASE + item["file"] + "</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>")
+sm.append("</urlset>")
+write("sitemap.xml", "\n".join(sm) + "\n")
 
 # assets
 for f in ["style.css", "app.js"]:
