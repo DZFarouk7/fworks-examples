@@ -1,6 +1,6 @@
 // Static cart: localStorage only, no server. Relative paths so it works on
 // GitHub Pages under the repo subfolder.
-const KEY = "***";
+const KEY = "northline-cart";
 
 function read() {
   try {

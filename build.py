@@ -223,8 +223,14 @@ and the same layout runs as a live shop.
 <p class="price"><a href="index.html">home</a> · <a href="shop.html">shop</a> · <a href="cart.html">cart</a> · <a href="checkout.html">checkout</a></p>
 """, "about.html", "What this static example build contains: pages generated from one JSON data file, no backend."))
 
-# the card list the portfolio reads at request time
-write("pages.json", json.dumps(pages_json(), indent=2) + "\n")
+# the single card the portfolio shows in Selected work (read at request time)
+CARD = {
+    "file": "index.html",
+    "label": STORE,
+    "pattern": "portfolioGrid",
+    "desc": DATA["tagline"] + " - static build, opens in the frame",
+}
+write("card.json", json.dumps(CARD, indent=2) + "\n")
 
 # robots + sitemap
 write("robots.txt", "User-Agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n")
