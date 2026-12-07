@@ -13,6 +13,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))
 DIST = os.path.join(ROOT, "docs")
+CSS = open(os.path.join(ROOT, "style.css"), encoding="utf-8").read()
 STORE = html.escape(DATA["store"])
 TAGLINE = html.escape(DATA["tagline"])
 PRODUCTS = DATA["products"]
@@ -33,7 +34,9 @@ def page(title, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<link rel="stylesheet" href="style.css">
+<style>
+{CSS}
+</style>
 </head>
 <body>
 <header class="top">

@@ -4,7 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carry Tote — NORTHLINE</title>
-<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --fg: #f5f5f5;
+  --muted: #a3a3a3;
+  --accent: #ff2222;
+  --border: #262626;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding: 28px 20px; }
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 18px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  background: rgba(10,10,10,.92); backdrop-filter: blur(6px);
+}
+.brand { font-family: ui-monospace, monospace; font-weight: 700; letter-spacing: .1em; color: var(--fg); text-decoration: none; }
+nav { display: flex; gap: 14px; }
+nav a, .cart-link, .back { font-family: ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); text-decoration: none; }
+nav a:hover, .back:hover { color: var(--fg); }
+.cart-link { margin-left: auto; color: var(--accent); }
+.foot { display: flex; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-top: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+.accent { color: var(--accent); }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.02em; }
+h2 { font-size: 19px; margin: 22px 0 12px; }
+.kicker { font-family: ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+.sub { color: var(--muted); font-size: 14px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
+.card { display: block; border: 1px solid var(--border); background: var(--surface); border-radius: 4px; overflow: hidden; text-decoration: none; color: var(--fg); }
+.card:hover { border-color: var(--accent); }
+.swatch { height: 120px; }
+.card .pad { padding: 14px; }
+.price { font-family: ui-monospace, monospace; }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td { padding: 10px 0; border-bottom: 1px solid var(--border); }
+input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 4px; font: inherit; }
+form { display: grid; gap: 10px; max-width: 420px; }
+button { display: inline-block; background: var(--accent); color: #fff; border: 0; padding: 10px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(.92); }
+.two { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; align-items: start; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+.crumbs { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+ul.notes { margin: 10px 0 0; padding: 0; list-style: none; color: var(--muted); }
+ul.notes li { margin-bottom: 6px; }
+
+</style>
 </head>
 <body>
 <header class="top">
