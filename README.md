@@ -3,7 +3,7 @@
 Static example storefront (NORTHLINE) — plain HTML, no backend, no database, no API.
 
 **To change the examples:** edit `data/products.json`, run `python3 build.py`, commit, push.
-GitHub Pages serves `dist/`.
+GitHub Pages serves `docs/`.
 
 - 8 product pages + home, shop, cart, checkout, about — all generated
 - cart is client-side `localStorage` only
