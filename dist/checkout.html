@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — NORTHLINE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">NORTHLINE</a>
+  <nav>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="cart-link" href="cart.html">Cart <span id="cart-count"></span></a>
+</header>
+<main>
+
+<h1>Checkout</h1>
+<p class="muted">demo form - nothing is submitted anywhere, no payment processing</p>
+<div class="two" style="margin-top:18px">
+  <form onsubmit="return false">
+    <input required placeholder="Full name">
+    <input required type="email" placeholder="Email">
+    <input required placeholder="Address">
+    <select>
+      <option>Standard shipping — $7.00</option>
+      <option>Express shipping — $16.00</option>
+      <option>Pickup — free</option>
+    </select>
+    <button>Place order (demo)</button>
+  </form>
+  <div>
+    <h2>Your items</h2>
+    <div id="cart-lines"></div>
+    <p class="muted"><a href="cart.html">back to cart</a></p>
+  </div>
+</div>
+
+</main>
+<footer class="foot">
+  <span class="accent">NORTHLINE</span> - static example site, no backend
+  <a href="https://fworks.dev" class="back">back to fworks.dev</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "store": "NORTHLINE",
+  "tagline": "field gear, built to last",
+  "currency": "USD",
+  "products": [
+    {
+      "slug": "field-jacket",
+      "name": "Field Jacket",
+      "price": 189,
+      "category": "Outerwear",
+      "blurb": "Waxed cotton, storm lining, two-way zipper.",
+      "detail": "Cut for movement: raglan shoulders, gusseted back panel, internal drawcord hem. Waxed cotton front, soft shell lining, YKK two-way zipper. Rated for sustained wind and light rain.",
+      "swatch": "linear-gradient(135deg, #141414 0px 40%, #1f1f1f 40% 100%)",
+      "stock": 12
+    },
+    {
+      "slug": "daily-tee",
+      "name": "Daily Tee",
+      "price": 42,
+      "category": "Knitwear",
+      "blurb": "Heavyweight 240gsm cotton, boxy fit.",
+      "detail": "240gsm combed cotton, ribbed collar that keeps shape after washing, boxy shoulder drop. Pre-shrunk; cut one size roomier than standard.",
+      "swatch": "radial-gradient(circle at 2px 2px, #ff2222 1.5px, transparent 0) 0 0 / 22px 22px, #141414",
+      "stock": 40
+    },
+    {
+      "slug": "carry-tote",
+      "name": "Carry Tote",
+      "price": 96,
+      "category": "Accessories",
+      "blurb": "18L, load-tested handles, internal pocket.",
+      "detail": "Single-panel construction with bar-tacked handles rated to 20kg. Internal zip pocket, water-resistant base, flat bottom so it stands on its own.",
+      "swatch": "repeating-linear-gradient(45deg, #141414 0px, #141414 20px, #191919 20px, #191919 40px)",
+      "stock": 18
+    },
+    {
+      "slug": "trail-boot",
+      "name": "Trail Boot",
+      "price": 214,
+      "category": "Footwear",
+      "blurb": "Lug sole, padded collar, removable footbed.",
+      "detail": "Full-grain upper, padded ankle collar, removable footbed. Lug sole with 6mm lugs for loose ground. Break-in period under a week.",
+      "swatch": "linear-gradient(#262626 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, #262626 1px, transparent 1px) 0 0 / 22px 100%, #101010",
+      "stock": 7
+    },
+    {
+      "slug": "merino-crew",
+      "name": "Merino Crew",
+      "price": 78,
+      "category": "Knitwear",
+      "blurb": "17.5 micron merino, no itch, mid-weight.",
+      "detail": "17.5 micron merino, mid-weight knit, flat-seam underarms. Holds temperature across 5-18C, machine washable on wool cycle.",
+      "swatch": "repeating-linear-gradient(0deg, #141414 0px, #141414 14px, #1f1f1f 14px, #1f1f1f 16px)",
+      "stock": 22
+    },
+    {
+      "slug": "desk-cap",
+      "name": "Desk Cap",
+      "price": 36,
+      "category": "Accessories",
+      "blurb": "Six-panel, brass eyelets, adjustable strap.",
+      "detail": "Six-panel crown, brass eyelets, low profile. Strap with metal slide; fits 54-62cm. Holds shape when folded.",
+      "swatch": "conic-gradient(from 90deg at 50% 50%, #141414 0deg 90deg, #1a1a1a 90deg 180deg, #141414 180deg 270deg, #1a1a1a 270deg 360deg) 0 0 / 48px 48px",
+      "stock": 33
+    },
+    {
+      "slug": "shell-pant",
+      "name": "Shell Pant",
+      "price": 132,
+      "category": "Outerwear",
+      "blurb": "Two-layer shell, articulated knee.",
+      "detail": "Two-layer shell face, articulated knee panel, gusseted crotch, zip cuff. Seams taped at the critical panels only, so it stays breathable.",
+      "swatch": "repeating-linear-gradient(135deg, #1c1c1c 0px, #1c1c1c 12px, #141414 12px, #141414 30px)",
+      "stock": 11
+    },
+    {
+      "slug": "weekender",
+      "name": "Weekender Bag",
+      "price": 158,
+      "category": "Accessories",
+      "blurb": "45L duffel, shoe compartment, webbing straps.",
+      "detail": "45L main compartment with a separate ventilated shoe section. Webbing handles plus a removable shoulder strap. Base panel reinforced with a rigid insert.",
+      "swatch": "repeating-linear-gradient(45deg, #191919 0px, #191919 18px, #141414 18px, #141414 38px)",
+      "stock": 6
+    }
+  ]
+}
