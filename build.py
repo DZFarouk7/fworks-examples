@@ -2,7 +2,7 @@
 """Static generator for the fworks example store.
 
 Edit data/products.json (or this template), run:  python build.py
-Output goes to dist/ - that is what GitHub Pages serves.
+Output goes to docs/ - that is what GitHub Pages serves (Pages accepts / or /docs).
 No server, no database: every page here is plain HTML written from the JSON.
 Paths are relative so the site works under https://<user>.github.io/<repo>/
 """
@@ -12,7 +12,7 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))
-DIST = os.path.join(ROOT, "dist")
+DIST = os.path.join(ROOT, "docs")
 STORE = html.escape(DATA["store"])
 TAGLINE = html.escape(DATA["tagline"])
 PRODUCTS = DATA["products"]

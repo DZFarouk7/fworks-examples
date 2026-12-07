@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORTHLINE — static example store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">NORTHLINE</a>
+  <nav>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="cart-link" href="cart.html">Cart <span id="cart-count"></span></a>
+</header>
+<main>
+
+<p class="kicker">static example site - no server calls</p>
+<h1>NORTHLINE<span class="sub" style="display:block">field gear, built to last</span></h1>
+<div class="grid" style="margin-top:18px"><a class="card" style="display:block;padding:14px" href="shop.html">Accessories <span class="muted">3</span></a><a class="card" style="display:block;padding:14px" href="shop.html">Footwear <span class="muted">1</span></a><a class="card" style="display:block;padding:14px" href="shop.html">Knitwear <span class="muted">2</span></a><a class="card" style="display:block;padding:14px" href="shop.html">Outerwear <span class="muted">2</span></a></div>
+<h2>Featured</h2>
+<div class="grid"><a class="card" href="product/field-jacket.html">
+  <div class="swatch" style="background:linear-gradient(135deg, #141414 0px 40%, #1f1f1f 40% 100%)"></div>
+  <div class="pad">
+    <p class="muted">Outerwear</p>
+    <h2 style="margin:4px 0 6px">Field Jacket</h2>
+    <p class="muted">Waxed cotton, storm lining, two-way zipper.</p>
+    <p class="price">$189.00</p>
+  </div>
+</a><a class="card" href="product/daily-tee.html">
+  <div class="swatch" style="background:radial-gradient(circle at 2px 2px, #ff2222 1.5px, transparent 0) 0 0 / 22px 22px, #141414"></div>
+  <div class="pad">
+    <p class="muted">Knitwear</p>
+    <h2 style="margin:4px 0 6px">Daily Tee</h2>
+    <p class="muted">Heavyweight 240gsm cotton, boxy fit.</p>
+    <p class="price">$42.00</p>
+  </div>
+</a><a class="card" href="product/carry-tote.html">
+  <div class="swatch" style="background:repeating-linear-gradient(45deg, #141414 0px, #141414 20px, #191919 20px, #191919 40px)"></div>
+  <div class="pad">
+    <p class="muted">Accessories</p>
+    <h2 style="margin:4px 0 6px">Carry Tote</h2>
+    <p class="muted">18L, load-tested handles, internal pocket.</p>
+    <p class="price">$96.00</p>
+  </div>
+</a></div>
+<p style="margin-top:22px" class="price"><a href="shop.html">shop all 8 items</a>
+<span class="muted"> - every page is generated from data/products.json</span></p>
+
+</main>
+<footer class="foot">
+  <span class="accent">NORTHLINE</span> - static example site, no backend
+  <a href="https://fworks.dev" class="back">back to fworks.dev</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
